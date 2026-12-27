@@ -4,15 +4,25 @@
 
 **[下载 Windows 64 位安装包](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-Setup-x64.exe)**　[Windows 免安装](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-Windows-x64.zip)　[Mac 苹果芯片](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-macOS-arm64.zip)　[Mac Intel](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-macOS-amd64.zip)
 
+**0.2.0** 支持识别工程文件夹、复制路径和修改账号昵称。只用一个账号，直接在对应客户端登录即可。
+
 ## 安装
 
-- Windows 10 / 11 x64 下载 **iwillwill-Setup-x64.exe**，双击安装。程序安装到当前用户的 %LOCALAPPDATA%\iwillwillAI，创建桌面快捷方式并在默认浏览器打开。也可完整解压 Windows ZIP，双击 Install.cmd 安装或直接运行 iwillwill-AI.exe。
-- Mac 苹果芯片选 arm64，Intel 选 amd64。解压到固定位置，双击 iwillwill-AI.command，使用期间保留终端窗口。
+- Windows 10 / 11 x64 选 **iwillwill-Setup-x64.exe**，双击安装。程序安装到当前用户的 %LOCALAPPDATA%\iwillwillAI，创建桌面快捷方式并在默认浏览器打开。也可完整解压 Windows ZIP，双击 Install.cmd 安装或直接运行 iwillwill-AI.exe。
+- Mac 点苹果菜单 → 关于本机。芯片是 Apple M 系列选 iwillwill-macOS-arm64.zip，处理器是 Intel 选 iwillwill-macOS-amd64.zip。解压到固定位置，双击 iwillwill-AI.command，使用期间保留终端窗口。
 - 安装包未签名，系统可能提示或阻止启动。每次只运行一份，关闭页面约三分钟后本地服务自动退出。更新前请先关闭旧版，已打开的客户端、网页和终端仍需分别关闭。
 
-## 第一次登录和切换
+## 第一次打开
 
-1. 选择平台，点「官网与下载」安装客户端。回到工具点「刷新」。只检测常见安装位置，找不到时从系统菜单打开。
+上方点老师指定的平台。选「官网与下载」，Codex 选「桌面版安装」。装好以后点「刷新」。看到「打开客户端」或「打开 Codex 桌面版」就点它，也可以从系统菜单启动。在客户端按提示登录，核对头像里的账号。DeepSeek Harness 还要看模型是否已配置。只用一个账号，可以跳过名单。
+
+手里已有工程，点「选择文件夹」，选解压后的工程文件夹。检查输入框里的完整路径和下面的文件名，例如 Godot 工程会显示 project.godot。点「复制工程路径」，在客户端选择打开文件夹。Windows 可把路径粘到地址栏按回车，Mac 在选择框按 Command + Shift + G 粘贴路径按回车，再确认打开。确认左侧文件和路径与自己那份相符。识别不到时，检查有没有多选一层外面的文件夹。没有本地工程就跳过。
+
+Mac 同时找到 Codex 桌面版和 CLI 时，还可点「在 Codex 桌面版打开工程」，它请求桌面版打开选中的目录，账号以桌面版为准。
+
+## 多个账号怎么切换
+
+1. 选平台，先给每个账号取个自己认得的昵称。
 2. 输入“课堂”，也可以填账号邮箱，点「添加账号」。也可以展开「批量导入账号清单」，粘贴名单或选择两列的 UTF-8 CSV / TXT，每行填一项，例如 `TRAE,课堂`、`Codex,练习`。核对后点「导入清单」。同一平台重复记录会取消整批导入。邮箱仅供辨认，没有密码导入功能。
 3. 有「按昵称启动（试用）」的客户端，点它再登录。换“个人”重复一次，切回“课堂”核对头像、套餐或模型。若两边是同一账户，请先在客户端退出并重新登录。已经运行的窗口请从任务栏切回。
 4. 「独立官网窗口」使用 Chrome 或 Edge，每个昵称有单独的浏览器目录。只有官网提供登录时才能切换网页账号。网页和桌面端分别核对，换浏览器或登录过期后可能需要重新登录。
@@ -25,7 +35,7 @@
 | Codex 桌面版 | 点「桌面版安装」前往官方页面。已安装可点「打开 Codex 桌面版」，在应用内登录并选择工程。 |
 | Codex CLI | 按下文按昵称登录，独立保存配置。不会自动更换桌面版账号。 |
 
-独立目录能否分开登录取决于客户端版本、单实例行为和系统登录方式。状态每约 20 秒刷新。「启动进程运行中」仅指这次由工具启动的进程，转交原窗口或重开工具后可能不再跟踪。它不能证明登录成功。移除昵称前请先退出对应账号。移除只更新名单，原目录保留，重新添加会创建新的目录。
+独立目录能否分开登录取决于客户端版本、单实例行为和系统登录方式。页面在前台时，当前平台的进程或 CLI 登录状态约每 20 秒检查一次。切回页面会重新检查，也可点「刷新」。「启动进程运行中」仅指这次由工具启动的进程，转交原窗口或重开工具后可能不再跟踪。它不能证明登录成功。想改昵称点「改名」，仍沿用原目录。移除昵称前请先退出对应账号。移除只更新名单，原目录保留，重新添加会创建新的目录。
 
 ## 在游戏工程中使用 Codex CLI
 
@@ -35,10 +45,10 @@
 
 ## 需要账号或充值时
 
-**Codex 官方代充 / 成品号** 两种服务同价，Plus ¥180，Pro 5x ¥690，Pro 20x ¥1290。Visa 白卡，一卡一绑。质保一个月不掉订阅，带技术指导，长期购买可优惠。联系微信 **iwillexistence**（昵称 iwillwill）。这是授课方报价。
+**Codex 官方代充 / 成品号** 两种服务同价，Plus ¥180，Pro 5x ¥690，Pro 20x ¥1290。Visa 白卡，一卡一绑。质保一个月不掉订阅，带技术指导，长期购买可优惠。展开「Codex 代充与成品号报价」点「复制微信」。联系微信 **iwillexistence**（昵称 iwillwill）。这是授课方报价。
 
 ## 移除工具，保留下次使用的记录
 
 先关闭工具页面，等约三分钟让服务退出。Windows 删除桌面上的 iwillwill AI 快捷方式和 `%LOCALAPPDATA%\iwillwillAI\iwillwill-AI.exe`。Mac 删除解压的 `iwillwill-AI.command`。这只移除程序，名单和各客户端配置仍保留在本机。如要换人用这台电脑，先在各个客户端、网页和 CLI 分别退出。
 
-首版适配情况见上表。Windows 版已核对文件和内置程序，尚未完成 Windows 真机安装测试。
+Windows 版已核对文件和内置程序，尚未完成 Windows 真机安装测试。
