@@ -4,7 +4,7 @@
 
 **[下载 Windows 64 位安装包](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-Setup-x64.exe)**　[Windows 免安装](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-Windows-x64.zip)　[Mac 苹果芯片](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-macOS-arm64.zip)　[Mac Intel](https://github.com/iwillwill-ALLWILL/iwillwill-ai-tools/releases/latest/download/iwillwill-macOS-amd64.zip)
 
-**0.2.0** 支持识别工程文件夹、复制路径和修改账号昵称。只用一个账号，直接在对应客户端登录即可。
+**0.3.0** 可以把同一份游戏工程交给 TRAE 国内版和 Codex。重开后会记住工程、上次选的平台和明暗模式。只用一个号就直接用上面的入口，不用添加昵称。
 
 ## 安装
 
@@ -18,7 +18,9 @@
 
 手里已有工程，点「选择文件夹」，选解压后的工程文件夹。检查输入框里的完整路径和下面的文件名，例如 Godot 工程会显示 project.godot。点「复制工程路径」，在客户端选择打开文件夹。Windows 可把路径粘到地址栏按回车，Mac 在选择框按 Command + Shift + G 粘贴路径按回车，再确认打开。确认左侧文件和路径与自己那份相符。识别不到时，检查有没有多选一层外面的文件夹。没有本地工程就跳过。
 
-Mac 同时找到 Codex 桌面版和 CLI 时，还可点「在 Codex 桌面版打开工程」，它请求桌面版打开选中的目录，账号以桌面版为准。
+- **TRAE 国内版**。点「用 TRAE 打开工程」，核对左侧的工程文件和头像。电脑同时装了国际版时，这个入口仍找国内版。
+- **Codex 桌面版**。点「用 Codex 桌面版打开工程」。部分 Windows 开始菜单里显示为 ChatGPT。按钮没出现或目录不对时，复制路径，在应用内「添加项目」。Mac 需同时装有桌面版和 CLI 才有工程按钮。
+- **先核对再修改**。在 Codex 页点「复制核对指令」，粘贴到新对话发送。看回复中的实际工作目录和文件清单，确认项目选对了再开始。
 
 ## 多个账号怎么切换
 
@@ -39,9 +41,10 @@ Mac 同时找到 Codex 桌面版和 CLI 时，还可点「在 Codex 桌面版打
 
 ## 在游戏工程中使用 Codex CLI
 
-1. 点「安装 CLI」，按官方步骤安装后重开工具。添加昵称，点「登录 CLI」，在授权页面确认账号。状态来自本机 CLI，不代表当前订阅或剩余额度。
-2. 点「选择文件夹」选游戏工程根目录，例如包含 project.godot 的文件夹。也可直接粘贴完整路径。核对路径，再点对应昵称旁的「打开 CLI」，在终端用 /status 核对目录和用量。
-3. 切换时点另一个昵称旁的「打开 CLI」，原终端仍属原账号。每次重开工具需重新选工程。
+1. 已经用过 CLI 就点「用常用 CLI 打开工程」。首次登录点「登录常用 CLI」。若找不到命令行，点「安装 CLI」，按官方步骤安装后重开工具。想用其他账号就添加昵称，点对应的「登录 CLI」。
+2. 「已保存登录记录」只说明本机存过登录。点该账号旁的「检查登录」，工具通过官方 CLI 联网读取 ChatGPT 额度，不发对话。若登录失效，点对应的登录按钮重新登录后再查。查询失败先核对网络和 CLI 版本。登录有效也可能已用完额度。
+3. 点「选择文件夹」选游戏工程根目录，例如包含 project.godot 的文件夹。也可直接粘贴完整路径。核对路径，再点对应昵称旁的「打开 CLI」，在终端用 /status 核对目录和用量。
+4. 切换时点另一个昵称旁的「打开 CLI」，原终端仍属原账号。重新打开工具后核对恢复的工程路径。
 
 ## 需要账号或充值时
 
@@ -50,5 +53,3 @@ Mac 同时找到 Codex 桌面版和 CLI 时，还可点「在 Codex 桌面版打
 ## 移除工具，保留下次使用的记录
 
 先关闭工具页面，等约三分钟让服务退出。Windows 删除桌面上的 iwillwill AI 快捷方式和 `%LOCALAPPDATA%\iwillwillAI\iwillwill-AI.exe`。Mac 删除解压的 `iwillwill-AI.command`。这只移除程序，名单和各客户端配置仍保留在本机。如要换人用这台电脑，先在各个客户端、网页和 CLI 分别退出。
-
-Windows 版已核对文件和内置程序，尚未完成 Windows 真机安装测试。
